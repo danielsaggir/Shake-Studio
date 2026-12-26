@@ -792,3 +792,4 @@ a.hero-badge { text-decoration: none; }
   .whatsapp-float { width: 52px; height: 52px; font-size: 26px; }
   footer .privacy-notice { padding-bottom: 70px; }
 }
+.benefits { padding-right: 22px; line-height: 1.8; font-size: 1.05rem; color: var(--text-light); }

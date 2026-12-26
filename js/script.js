@@ -41,6 +41,22 @@ document.addEventListener("DOMContentLoaded", () => {
     toggleWhatsApp();
   }
 
+  // בתצוגה רחבה הימים נגללים בתוך הלוח עצמו, לכן חוסמים את הגלילה של עמוד lee.
+  // בתצוגה צרה הרשימה היא העמוד של lee, ולכן הגלילה נשארת
+  const frame = document.querySelector('.schedule-frame');
+  if (frame) {
+    const iframe = frame.querySelector('iframe');
+    let locked = false;
+    new ResizeObserver(() => {
+      const wide = frame.clientWidth >= 750;
+      if (wide === locked) return;
+      locked = wide;
+      if (wide) iframe.setAttribute('scrolling', 'no');
+      else iframe.removeAttribute('scrolling');
+      iframe.src = iframe.getAttribute('src'); // הגדרת הגלילה נקלטת רק בטעינה מחדש
+    }).observe(frame);
+  }
+
   // לא להסתיר את לוח השיעורים מאחורי כפתורים צפים
   const schedule = document.querySelector('.schedule');
   if (schedule && whatsapp) {
