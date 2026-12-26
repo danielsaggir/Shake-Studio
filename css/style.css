@@ -699,3 +699,12 @@ button:focus-visible,
     transform: none !important;
   }
 }
+
+/* -------------------- BOOKING -------------------- */
+.btn-booking { margin-top: 0; margin-bottom: 48px; background: #0b5e59; }
+@media (max-width: 600px) {
+  header.hero .hero-badge { margin-bottom: 0; }
+}
+@media (min-width: 601px) {
+  .logo-container img { width: min(600px, 90vw, 55vh); }
+}
