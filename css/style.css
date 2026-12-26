@@ -199,6 +199,8 @@ header h1 {
   font-size: 2rem;
   cursor: pointer;
   z-index: 10;
+  background: none;
+  border: none;
 }
 
 /* אנימציות */
@@ -494,7 +496,6 @@ header h1 {
 }
 #contactForm input:focus,
 #contactForm textarea:focus {
-  outline: none;
   border-color: var(--primary-color);
   box-shadow: 0 0 20px rgba(102, 126, 234, 0.1);
 }
@@ -545,7 +546,12 @@ header h1 {
 }
 
 .membership-options input[type="radio"] {
-  display: none; /* מסתיר את הכפתור המקורי */
+  position: absolute; /* מוסתר חזותית, אך נגיש למקלדת */
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
 }
 
 .membership-options .option span {
@@ -641,3 +647,149 @@ footer {
   justify-content: center;
   color: white;
 }
+
+/* -------------------- ACCESSIBILITY & PRIVACY -------------------- */
+a:focus-visible,
+button:focus-visible,
+#contactForm input:focus-visible,
+#contactForm textarea:focus-visible,
+.membership-options input:focus-visible + span {
+  outline: 3px solid #0b5e59;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #fff;
+}
+.video-toggle {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.55);
+  color: white;
+  cursor: pointer;
+}
+.faq-answer { visibility: hidden; }
+.faq-item.active .faq-answer { visibility: visible; }
+.whatsapp-wrapper { visibility: hidden; }
+.whatsapp-wrapper.show { visibility: visible; }
+.privacy-notice {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-light);
+  margin-bottom: 20px;
+}
+.privacy-notice a { color: #0b5e59; }
+.footer-bottom { text-align: center; padding-top: 20px; }
+.footer-bottom a { color: white; }
+.statement { max-width: 800px; margin: 0 auto; padding: 60px 20px; }
+.statement h2 { margin: 30px 0 10px; }
+.statement ul { padding-right: 20px; }
+.statement a { color: #0b5e59; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .about, .service-section, .testimonials, .faq, .form, .map-section {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* -------------------- BOOKING -------------------- */
+.btn-booking { margin-top: 0; margin-bottom: 48px; background: #0b5e59; }
+@media (max-width: 600px) {
+  header.hero .hero-badge { margin-bottom: 0; }
+}
+@media (min-width: 601px) {
+  .logo-container img { width: min(600px, 90vw, 55vh); }
+}
+.privacy-notice { text-align: right; border-top: 1px solid #e1e1e1; padding-top: 16px; }
+.privacy-notice ul { list-style: none; margin-top: 6px; }
+.privacy-notice li { margin-bottom: 4px; }
+.privacy-link { font-size: 0.9rem; margin-bottom: 12px; color: var(--text-light); }
+.privacy-link a { color: #0b5e59; }
+footer .privacy-notice { max-width: 800px; margin: 20px auto 0; padding-bottom: 80px; color: #ccc; font-size: 0.85rem; border-top-color: rgba(255,255,255,0.1); }
+footer .privacy-notice a { color: white; }
+
+/* -------------------- SCHEDULE -------------------- */
+.schedule { padding: 80px 0; text-align: center; background: linear-gradient(180deg, #fff, #eef8f7); }
+.schedule h2 { font-size: clamp(2rem, 4vw, 2.5rem); margin-bottom: 2rem; }
+.schedule-card {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 14px 14px 0;
+  background: #e4f3f2;
+  border: 1px solid #c9e6e3;
+  border-radius: 28px;
+  box-shadow: var(--shadow-md);
+}
+/* חלון שמציג רק את הלוח: החלק העליון של עמוד lee (באנר, תפריט, לשוניות) נחתך.
+   המידות נמדדו בעמוד של lee ויש לעדכן אותן אם העיצוב שלהם משתנה */
+.schedule-frame {
+  --crop: 119px;
+  --view: clamp(520px, 80vh, 820px);
+  container-type: inline-size;
+  overflow: hidden;
+  height: var(--view);
+  border: 1px solid #c9e6e3;
+  border-radius: 18px;
+  background: white;
+}
+.schedule-frame iframe {
+  display: block;
+  width: 100%;
+  height: calc(var(--view) + var(--crop));
+  margin-top: calc(-1 * var(--crop));
+  border: 0;
+}
+@container (max-width: 599px) { .schedule-frame iframe { --crop: 188px; } }
+@container (min-width: 750px) { .schedule-frame iframe { --crop: 126px; } }
+.schedule-card a { display: block; padding: 14px; color: #0b5e59; text-decoration: none; font-weight: 600; }
+.schedule-card a:hover { text-decoration: underline; }
+.schedule-note { margin-top: 12px; font-size: 0.85rem; color: var(--text-light); }
+@media (max-width: 600px) {
+  .schedule { padding: 48px 0; }
+  .schedule .container { padding: 0 10px; }
+  .schedule-card { padding: 8px 8px 0; border-radius: 20px; }
+  .schedule-frame { --view: max(440px, 72vh); --view: max(440px, 72svh); border-radius: 14px; }
+}
+.whatsapp-wrapper.over-schedule { visibility: hidden; }
+.scroll-indicator.scrolled { display: none; }
+
+/* -------------------- UX REVIEW -------------------- */
+.about h3 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 1rem; }
+.about p + p { margin-top: 1rem; }
+a.hero-badge { text-decoration: none; }
+.service-section { padding: 60px 20px; }
+.service-icon { display: block; font-size: 1.8rem; color: var(--secondary-color); margin-bottom: 8px; }
+.service-text h3 { font-size: clamp(1.5rem, 2.5vw, 2rem); line-height: 1.3; margin-bottom: 14px; }
+.service-text p { font-size: 1.05rem; line-height: 1.8; color: var(--text-light); margin-bottom: 10px; }
+#contactForm input[type="tel"] { text-align: right; }
+.footer-info a { color: white; text-decoration: none; }
+.footer-info a:hover { text-decoration: underline; }
+@media (min-width: 750px) {
+  /* מסתיר שארית של כפתור מעמוד lee שנחתך בקצה העליון */
+  .schedule-frame { position: relative; }
+  .schedule-frame::after { content: ''; position: absolute; top: 0; left: 0; width: 70px; height: 30px; background: white; }
+}
+@media (max-width: 600px) {
+  .about { padding: 56px 20px; }
+  .about h2 { font-size: 1.8rem; margin-bottom: 1.2rem; }
+  .about p { font-size: 1.05rem; }
+  .service-section { padding: 36px 20px; }
+  .testimonials, .faq, .form, .map-section { padding: 56px 16px; }
+  .form .container { padding: 0; }
+  #contactForm { padding: 24px 18px; }
+  .membership-options .option { flex: 1 1 40%; margin: 5px; }
+  .membership-options .option span { width: 100%; height: 100%; justify-content: center; padding: 10px; }
+  .whatsapp-text { display: none; }
+  .whatsapp-wrapper { bottom: 14px; right: 14px; }
+  .whatsapp-float { width: 52px; height: 52px; font-size: 26px; }
+  footer .privacy-notice { padding-bottom: 70px; }
+}
+.benefits { padding-right: 22px; line-height: 1.8; font-size: 1.05rem; color: var(--text-light); }
