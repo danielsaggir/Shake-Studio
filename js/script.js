@@ -41,26 +41,30 @@ document.addEventListener("DOMContentLoaded", () => {
     toggleWhatsApp();
   }
 
-  // Scroll animations
-  const observerOptions = {
-    threshold: 0.2,
-    rootMargin: '0px 0px -50px 0px'
-  };
+  // לא להסתיר את לוח השיעורים מאחורי כפתורים צפים
+  const schedule = document.querySelector('.schedule');
+  if (schedule && whatsapp) {
+    new IntersectionObserver(([entry]) => {
+      whatsapp.classList.toggle('over-schedule', entry.isIntersecting);
+    }, { rootMargin: '-30% 0px -30% 0px' }).observe(schedule);
+  }
+  window.addEventListener('scroll', () => {
+    document.querySelector('.scroll-indicator')?.classList.toggle('scrolled', window.scrollY > 50);
+  });
 
+  // Scroll animations
+  // כל אזור נחשף פעם אחת, מיד כשהוא מתחיל להופיע
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        requestAnimationFrame(() => {
-          entry.target.classList.add('visible');
-        });
-      } else {
-        entry.target.classList.remove('visible');
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
       }
     });
-  }, observerOptions);
+  }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
 
   document.querySelectorAll(
-    '.about, .service-section, .section-divider, .testimonials, .faq, .form, .map-section'
+    '.about, .service-section, .testimonials, .faq, .form, .map-section'
   ).forEach(section => observer.observe(section));
 
   // FAQ Accordion
@@ -177,7 +181,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (phoneInput) {
     phoneInput.addEventListener('input', function(e) {
       let value = e.target.value.replace(/\D/g, '');
-      if (value.length > 10) value = value.substr(0, 10);
+      if (value.length > 10) value = value.slice(0, 10);
       e.target.value = value;
     });
   }
