@@ -39,6 +39,9 @@
 <source src="Images/videos/shakestudio-small.mp4" type="video/mp4">
     הדפדפן שלך לא תומך בווידאו
   </video>
+  <button type="button" class="video-toggle" aria-label="עצירת הווידאו">
+    <i class="fas fa-pause" aria-hidden="true"></i>
+  </button>
 
   <!-- שכבת כהות -->
   <div class="overlay"></div>
@@ -50,9 +53,11 @@
     </div>
     <h1>סוף סוף מצאת אותנו!</h1>
     <p class="hero-badge">קצת עלינו</p>
-    <div class="scroll-indicator">↓</div>
+    <button type="button" class="scroll-indicator" aria-label="גלילה לתוכן">↓</button>
   </div>
 </header>
+
+<main>
 
 
 
@@ -75,7 +80,7 @@
         <h3>פילאטיס מכשירים</h3>
         <p>אנחנו מאמינות שאימון טוב הוא כזה שלא חוזר על עצמו. בכל שיעור אנחנו בונות מערך חדש, דינמי, מפתיע ושונה שמורכב מהעולמות שכל מאמנת מביאה איתה.</p>
         <p>מתאים לכל הרמות - ממתחילים ועד מתקדמים. האימון מתבצע בקבוצות קטנות עם ליווי אישי.</p>
-        <a href="index.html" class="btn-primary">
+        <a href="#contact" class="btn-primary">
           <span>למידע נוסף</span>
           <i class="fas fa-arrow-left"></i>
         </a>
@@ -99,7 +104,7 @@
         <p>זה לא ״עוד אימון״. כל סט, כל תרגיל, כל מערך - מתוכנן לעומק.</p>
         <p>אצלנו דוגלים בעבודה מקצועית, מודרכת ובעיקר אינטנסיבית בליווי צמוד של מאמנת מוסמכת. האימונים משולבים בעבודה עם ציוד מקצועי בשיטות אימון מוכרות בעולם הכוח - Emom, Amrap, עבודה בזוגות, תחנות.</p>
         <p>האימונים מתאימים לכל הרמות ומותאמים לצרכים האישיים של כל משתתף.</p>
-        <a href="index.html" class="btn-primary">
+        <a href="#contact" class="btn-primary">
           <span>למידע נוסף</span>
           <i class="fas fa-arrow-left"></i>
         </a>
@@ -115,7 +120,7 @@
         <h3>אימון כוח משולב ופילאטיס מכשירים</h3>
         <p>האימון המשולב שלנו מחלק 50 דק׳ בצורה מושלמת. האימון מתחלק לשני חלקים משלימים, תחנות כוח ופילאטיס מכשירים. בתחנות כוח כל מתאמנת עובדת עם משקולות, קטלבל, פולי ו - TRX.</p>
         <p>כל תחנה מתמקדת בקבוצים שרירים אחרת, מחזקת, מחטבת ומגבירה סיבולת. לאחר מכן החלק השני הינו פילאטיס מכשירים, שבו העבודה יותר מדויקת - חיזוק השרירים העמוקים, שיפור יציבה, גמישות ושליטה מלאה בתנועה. השילוב הזה יוצר אימון שלם, מאוזן ומאתגר שנותן הזדמנות לחוות את שני העולמות באימון אחד.</p>
-        <a href="index.html" class="btn-primary">
+        <a href="#contact" class="btn-primary">
           <span>למידע נוסף</span>
           <i class="fas fa-arrow-left"></i>
         </a>
@@ -145,7 +150,7 @@
       <h3>אימון ספינינג</h3>
       <p>שיעורי הספינינג שלנו הם הרבה יותר מאימון על אופניים - הם חוויה אינטנסיבית שמחברת אירובי עוצמתי עם אימוני כח.</p>
       <p>כל שיעור משלב קטעי ספינינג שמעלים את הדופק עם תחנות כוח - העבודה מתבצעת עם משקולות, קטלבל, פולי, ותרגילים מהעולם הפונקציונאלי - כך שהגוף עובד מכל הכיוונים, השרירים מחוזקים והאנרגיה לא פוסקת.</p>
-      <a href="index.html" class="btn-primary">
+      <a href="#contact" class="btn-primary">
         <span>למידע נוסף</span>
         <i class="fas fa-arrow-left"></i>
       </a>
@@ -275,9 +280,20 @@
     <input type="radio" name="membership" value="combo">
     <span>פילאטיס משולב עם כוח</span>
   </label>
+
+  <label class="option">
+    <input type="radio" name="membership" value="spinning">
+    <span>ספינינג</span>
+  </label>
 </fieldset>
 
     <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
+    <p class="privacy-notice">
+      אין חובה חוקית למסור את הפרטים, אך ללא שם, טלפון ואימייל לא נוכל לחזור אליכם.
+      הפרטים ישמשו את Shake Studio למענה לפנייה בלבד, ויועברו אלינו באמצעות שירות הטפסים החיצוני FormSubmit.
+      ניתן לבקש לעיין בפרטים, לתקן או למחוק אותם בפנייה אל שי:
+      <a href="mailto:shay482@gmail.com">shay482@gmail.com</a>, 054-252-6858.
+    </p>
     <button type="submit">
       <span>שלחו לי פרטים</span>
       <i class="fas fa-paper-plane"></i>
@@ -301,11 +317,13 @@
         allowfullscreen="" 
         loading="lazy" 
         referrerpolicy="no-referrer-when-downgrade"
-        title="מיקום הסטודיוو - Shake Studio">
+        title="מיקום הסטודיו - Shake Studio">
       </iframe>
     </div>
   </div>
 </section>
+
+</main>
 
   <footer>
     <div class="footer-content">
@@ -325,7 +343,8 @@
 
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2025 Shake Studio חולון. כל הזכויות שמורות.</p>
+      <p>&copy; 2026 Shake Studio חולון. כל הזכויות שמורות.</p>
+      <p><a href="accessibility.html">הצהרת נגישות</a></p>
     </div>
   </footer>
 

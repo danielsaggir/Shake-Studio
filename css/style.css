@@ -199,6 +199,8 @@ header h1 {
   font-size: 2rem;
   cursor: pointer;
   z-index: 10;
+  background: none;
+  border: none;
 }
 
 /* אנימציות */
@@ -494,7 +496,6 @@ header h1 {
 }
 #contactForm input:focus,
 #contactForm textarea:focus {
-  outline: none;
   border-color: var(--primary-color);
   box-shadow: 0 0 20px rgba(102, 126, 234, 0.1);
 }
@@ -545,7 +546,12 @@ header h1 {
 }
 
 .membership-options input[type="radio"] {
-  display: none; /* מסתיר את הכפתור המקורי */
+  position: absolute; /* מוסתר חזותית, אך נגיש למקלדת */
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
 }
 
 .membership-options .option span {
@@ -640,4 +646,56 @@ footer {
   align-items: center;
   justify-content: center;
   color: white;
+}
+
+/* -------------------- ACCESSIBILITY & PRIVACY -------------------- */
+a:focus-visible,
+button:focus-visible,
+#contactForm input:focus-visible,
+#contactForm textarea:focus-visible,
+.membership-options input:focus-visible + span {
+  outline: 3px solid #0b5e59;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #fff;
+}
+.video-toggle {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.55);
+  color: white;
+  cursor: pointer;
+}
+.faq-answer { visibility: hidden; }
+.faq-item.active .faq-answer { visibility: visible; }
+.whatsapp-wrapper { visibility: hidden; }
+.whatsapp-wrapper.show { visibility: visible; }
+.privacy-notice {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-light);
+  margin-bottom: 20px;
+}
+.privacy-notice a { color: #0b5e59; }
+.footer-bottom { text-align: center; padding-top: 20px; }
+.footer-bottom a { color: white; }
+.statement { max-width: 800px; margin: 0 auto; padding: 60px 20px; }
+.statement h2 { margin: 30px 0 10px; }
+.statement ul { padding-right: 20px; }
+.statement a { color: #0b5e59; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .about, .service-section, .testimonials, .faq, .form, .map-section {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
